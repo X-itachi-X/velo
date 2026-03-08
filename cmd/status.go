@@ -6,6 +6,7 @@ import (
 	"velo/internal/storage"
 	"velo/internal/ui"
 
+	"github.com/charmbracelet/lipgloss"
 	"github.com/spf13/cobra"
 )
 
@@ -39,15 +40,29 @@ var statusCmd = &cobra.Command{
 		totalElapsed := state.AccumulatedTime + elapsed
 		remaining := task.EstimatedTime - totalElapsed
 
-		ui.Info(fmt.Sprintf("Active Task: %s [%s]", ui.Highlight(task.ID), task.Description))
-		fmt.Printf("Status:      %s\n", task.Status)
-		fmt.Printf("Time Spent:  %.2fh\n", totalElapsed)
-		
+		// Build content for the status card
+		idRow := fmt.Sprintf("%s: %s", ui.Highlight("ID"), task.ID)
+		descRow := fmt.Sprintf("%s: %s", ui.Highlight("DESC"), task.Description)
+		spentRow := fmt.Sprintf("%s: %.2fh", ui.Highlight("SPENT"), totalElapsed)
+
+		timeLeftLabel := ui.Highlight("LEFT")
+		timeLeftVal := fmt.Sprintf("%.2fh", remaining)
 		if remaining < 0 {
-			fmt.Printf("Time Left:   %s%.2fh (Overtime)%s\n", ui.Red, remaining, ui.Reset)
-		} else {
-			fmt.Printf("Time Left:   %.2fh\n", remaining)
+			timeLeftVal = lipgloss.NewStyle().Foreground(lipgloss.Color("#FF5555")).Render(fmt.Sprintf("%.2fh (Overtime)", remaining))
 		}
+		leftRow := fmt.Sprintf("%s: %s", timeLeftLabel, timeLeftVal)
+
+		cardContent := lipgloss.JoinVertical(
+			lipgloss.Left,
+			ui.TitleStyle.Render(" ACTIVE TASK "),
+			"",
+			idRow,
+			descRow,
+			spentRow,
+			leftRow,
+		)
+
+		fmt.Println(ui.StatusCardStyle.Render(cardContent))
 	},
 }
 

@@ -2,33 +2,32 @@ package ui
 
 import (
 	"fmt"
+
+	"github.com/charmbracelet/lipgloss"
 )
 
-const (
-	Reset  = "\033[0m"
-	Red    = "\033[31m"
-	Green  = "\033[32m"
-	Yellow = "\033[33m"
-	Blue   = "\033[34m"
-	Cyan   = "\033[36m"
+var (
+	errorStyle   = lipgloss.NewStyle().Foreground(lipgloss.Color("#FF5555")).Bold(true)
+	successStyle = lipgloss.NewStyle().Foreground(SoftOrange).Bold(true)
+	infoStyle    = lipgloss.NewStyle().Foreground(MutedPurple)
 )
 
 func Success(msg string) {
-	fmt.Printf("%s%s%s\n", Green, msg, Reset)
+	fmt.Println(successStyle.Render("✓ " + msg))
 }
 
 func Error(msg string) {
-	fmt.Printf("%sError: %s%s\n", Red, msg, Reset)
+	fmt.Println(errorStyle.Render("✗ Error: " + msg))
 }
 
 func Info(msg string) {
-	fmt.Printf("%s%s%s\n", Cyan, msg, Reset)
+	fmt.Println(infoStyle.Render(msg))
 }
 
 func Warn(msg string) {
-	fmt.Printf("%s%s%s\n", Yellow, msg, Reset)
+	fmt.Println(lipgloss.NewStyle().Foreground(lipgloss.Color("#FFA500")).Render(msg))
 }
 
 func Highlight(msg string) string {
-	return fmt.Sprintf("%s%s%s", Blue, msg, Reset)
+	return lipgloss.NewStyle().Foreground(SoftOrange).Bold(true).Render(msg)
 }
