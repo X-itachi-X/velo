@@ -1,0 +1,20 @@
+# Tasks
+
+- [/] Project Setup <!-- id: 0 -->
+    - [/] Initialize Go module <!-- id: 1 -->
+    - [/] Install Cobra CLI framework <!-- id: 2 -->
+    - [/] Create basic project structure <!-- id: 3 -->
+- [ ] Implement Core Infrastructure <!-- id: 4 -->
+    - [ ] Define Data Models (Task, State) <!-- id: 5 -->
+    - [ ] Implement File Storage Logic <!-- id: 6 -->
+    - [ ] Implement Color/UI Helpers <!-- id: 7 -->
+- [ ] Implement Commands <!-- id: 8 -->
+    - [ ] `velo init` <!-- id: 9 -->
+    - [ ] `velo add` <!-- id: 10 -->
+    - [ ] `velo start` <!-- id: 11 -->
+    - [ ] `velo status` <!-- id: 12 -->
+    - [ ] `velo block` <!-- id: 13 -->
+    - [ ] `velo done` <!-- id: 14 -->
+- [ ] Verification and Polishing <!-- id: 15 -->
+    - [ ] Test all commands manually <!-- id: 16 -->
+    - [ ] Ensure ANSI colors and error handling <!-- id: 17 -->

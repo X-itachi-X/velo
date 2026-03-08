@@ -1,0 +1,56 @@
+# Velo CLI Project Plan
+
+Velo is a local CLI project management tool that lives inside your project directory within a `.velo` folder. It manages tasks and timeboxing using local JSON files.
+
+## Proposed Changes
+
+### Project Structure
+- `cmd/`: Contains Cobra command implementations (`root.go`, `init.go`, `add.go`, etc.)
+- `internal/`: Core logic and data models.
+  - `models/`: Structs for `Task` and `State`.
+  - `storage/`: JSON file management (OS, encoding/json).
+  - `ui/`: Terminal output formatting with ANSI colors.
+- `main.go`: Entry point.
+
+---
+
+### [Internal Models]
+#### [NEW] [models.go](file:///home/ankit/Documents/Projects/velo/internal/models/models.go)
+- `Task` struct: `ID`, `Description`, `Type` (feat|bug), `EstimatedTime`, `Status` (TODO|IN_PROGRESS|DONE|BLOCKED).
+- `State` struct: `ActiveTaskID`, `StartTime`, `AccumulatedTime`.
+
+---
+
+### [Internal Storage]
+#### [NEW] [storage.go](file:///home/ankit/Documents/Projects/velo/internal/storage/storage.go)
+- Functions to read/write `backlog.json` and `state.json`.
+- Logic to ensure `.velo` directory exists.
+
+---
+
+### [Commands Implementation]
+#### [NEW] commands for Cobra
+- `init`: Create `.velo/` and empty JSON files.
+- `add`: Generate ID, append task to `backlog.json`.
+- `start`: Validate no active task, set `ActiveTaskID` and `StartTime` in `state.json`, update task status.
+- `status`: Calculate elapsed time if a task is active, print details with colors.
+- `block`: Stop timer, update task status to `BLOCKED`, clear active state.
+- `done`: Stop timer, update task status to `DONE`, log actual time, clear active state.
+
+## Verification Plan
+
+### Automated Tests
+- Manual verification of each command:
+  1. `velo init`
+  2. `velo add --type feat --time 2 "Build API"`
+  3. `velo start [ID]`
+  4. `velo status` (Check elapsed time)
+  5. `velo block "Meeting"`
+  6. `velo status` (Check blocked state)
+  7. `velo start [ID]`
+  8. `velo done`
+  9. Check `backlog.json` for final state.
+
+### Manual Verification
+- Verify ANSI colors (Green for success, Red for warnings).
+- Verify error handling (Running commands without `init`, starting a task when one is already started).
